@@ -15,7 +15,11 @@ const LINKS = [
   { label: 'Twitter', handle: '@himanshu', href: 'https://x.com/HimanshuNani9' },
 ];
 
-export default function Contact() {
+export default function Contact({
+  upwork,
+}: {
+  upwork: boolean
+}) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const emailRef = useRef<HTMLAnchorElement>(null);
@@ -168,52 +172,100 @@ export default function Contact() {
         </div>
       </div>
 
-      {/* Big email CTA */}
+      {/* Big CTA */}
       <div className="flex flex-col items-start gap-3">
-        <p className="drop-tagline text-xs tracking-[0.25em] uppercase text-white/20">Drop a line</p>
+        <p className="drop-tagline text-xs tracking-[0.25em] uppercase text-white/20">
+          {upwork ? 'Available on Upwork' : 'Drop a line'}
+        </p>
+
         <div className="overflow-hidden">
-          <a
-            ref={emailRef}
-            href="mailto:himanshunani.dev@gmail.com"
-            className="group inline-block text-[5.8vw] md:text-[5.5vw] font-semibold tracking-tight leading-none text-white hover:text-white/70 transition-colors duration-300 cursor-pointer"
-            data-cursor-hover
-          >
-            himanshunani.dev@gmail.com
-            <span className="block h-[2px] bg-white/20 mt-2 group-hover:bg-white/60 transition-colors duration-300" />
-          </a>
+          {upwork ? (
+            <a
+              ref={emailRef}
+              href="https://www.upwork.com/freelancers/~0108886d598734f250"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center text-[5.8vw] md:text-[5.5vw] font-semibold tracking-tight leading-none text-white hover:text-white/70 transition-colors duration-300 cursor-pointer"
+              data-cursor-hover
+            >
+              <span className='box'>Contact Me on</span>
+
+              <img className='max-sm:w-50 w-80 xl:w-90 ml-4 mt-2' src='/upwork.png' />
+
+              <span className="block h-[2px] bg-white/20 mt-2 group-hover:bg-white/60 transition-colors duration-300" />
+            </a>
+          ) : (
+            <a
+              ref={emailRef}
+              href="mailto:himanshunani.dev@gmail.com"
+              className="group inline-block text-[5.8vw] md:text-[5.5vw] font-semibold tracking-tight leading-none text-white hover:text-white/70 transition-colors duration-300 cursor-pointer"
+              data-cursor-hover
+            >
+              himanshunani.dev@gmail.com
+
+              <span className="block h-[2px] bg-white/20 mt-2 group-hover:bg-white/60 transition-colors duration-300" />
+            </a>
+          )}
         </div>
       </div>
 
       {/* Social link cards — distinct from the project list rows */}
-      <div className="flex flex-col sm:flex-row gap-3">
-        {LINKS.map(({ label, handle, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="contact-link-card group relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 flex items-center justify-between cursor-pointer"
-            data-cursor-hover
-          >
-            {/* White fill sweeps up from bottom on hover */}
-            <span
-              className="absolute inset-0 z-0 translate-y-full group-hover:translate-y-0 bg-white transition-transform duration-500"
-              style={{ transitionTimingFunction: 'cubic-bezier(0.76, 0, 0.24, 1)' }}
-            />
+      {!upwork ? (
+        <div className="flex flex-col sm:flex-row gap-3">
+          {LINKS.map(({ label, handle, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link-card group relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 flex items-center justify-between cursor-pointer"
+              data-cursor-hover
+            >
+              {/* White fill sweeps up from bottom on hover */}
+              <span
+                className="absolute inset-0 z-0 translate-y-full group-hover:translate-y-0 bg-white transition-transform duration-500"
+                style={{ transitionTimingFunction: 'cubic-bezier(0.76, 0, 0.24, 1)' }}
+              />
 
-            <span className="relative z-10 text-2xl md:text-3xl font-semibold tracking-tight text-white group-hover:text-stone-900 transition-colors duration-300 leading-none">
-              {label}
-            </span>
-
-            <div className="relative z-10 flex flex-col items-end gap-1.5">
-              <FaArrowUpLong className="rotate-45 text-white/40 group-hover:text-stone-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
-              <span className="text-xs font-mono text-white/30 group-hover:text-stone-500 transition-colors duration-300">
-                {handle}
+              <span className="relative z-10 text-2xl md:text-3xl font-semibold tracking-tight text-white group-hover:text-stone-900 transition-colors duration-300 leading-none">
+                {label}
               </span>
-            </div>
-          </a>
-        ))}
-      </div>
+
+              <div className="relative z-10 flex flex-col items-end gap-1.5">
+                <FaArrowUpLong className="rotate-45 text-white/40 group-hover:text-stone-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                <span className="text-xs font-mono text-white/30 group-hover:text-stone-500 transition-colors duration-300">
+                  {handle}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <a
+          href="https://www.upwork.com/freelancers/~0108886d598734f250"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="contact-link-card group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5 flex items-center justify-between cursor-pointer"
+          data-cursor-hover
+        >
+          <span
+            className="absolute inset-0 z-0 translate-y-full group-hover:translate-y-0 bg-white transition-transform duration-500"
+            style={{ transitionTimingFunction: 'cubic-bezier(0.76, 0, 0.24, 1)' }}
+          />
+
+          <div className="relative z-10">
+            <p className="text-2xl md:text-3xl font-semibold tracking-tight text-white group-hover:text-stone-900 transition-colors duration-300">
+              Upwork Profile
+            </p>
+
+            <p className="text-sm text-white/40 group-hover:text-stone-600 transition-colors duration-300 mt-1">
+              Rising Talent • Full Stack Developer
+            </p>
+          </div>
+
+          <FaArrowUpLong className="relative z-10 rotate-45 text-white/40 group-hover:text-stone-900 transition-all duration-300" />
+        </a>
+      )}
 
       {/* Footer strip */}
       <div className="flex items-center justify-between">

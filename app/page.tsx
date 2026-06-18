@@ -11,7 +11,11 @@ import Contact from "./sections/Contact";
 import Experience from "./sections/Experience";
 import RefreshOnResize from "./components/misc/RefreshOnResize";
 
-export default function Home() {
+export default function Home({
+  upwork,
+}: {
+  upwork: boolean
+}) {
   return (
     <>
       <RefreshOnResize />
@@ -36,7 +40,7 @@ export default function Home() {
 
           <Experience />
 
-          <Contact />
+          <Contact upwork={upwork} />
         </div>
       </SmoothScroll>
 
