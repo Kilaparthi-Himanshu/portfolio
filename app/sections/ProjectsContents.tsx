@@ -11,6 +11,7 @@ import { activeProjectAtom, projectModalOpenAtom } from '../store/atoms';
 import NoteToGo from '../components/projects/NoteToGo';
 import BlinkShare from '../components/projects/BlinkShare';
 import Cubely from '../components/projects/Cubely';
+import Snipster from '../components/projects/Snipster';
 
 export const PROJECTS = [
   {
@@ -37,12 +38,21 @@ export const PROJECTS = [
     desc: 'Cubely is an open-source desktop app for instantly creating, managing, and sharing Minecraft servers with built-in tunneling and seamless one-click setup.',
     component: <Cubely />,
   },
+  {
+    slug: 'snipster',
+    title: 'Snipster',
+    tags: ['Rust', 'Win32', 'Windows'],
+    year: '2026',
+    desc: 'A lightweight native Windows screenshot utility with custom global hotkeys that copies captures straight to your clipboard. No saving, just copy and paste.',
+    component: <Snipster />,
+  },
 ];
 
 export const PROJECT_INDEX_MAP = {
   notetogo: 0,
   blinkshare: 1,
   cubely: 2,
+  snipster: 3,
 };
 
 export default function Projects() {
@@ -124,7 +134,7 @@ export default function Projects() {
     }, '<+0.1');
   });
 
-  type ProjectSlug = "notetogo" | "blinkshare" | "cubely";
+  type ProjectSlug = "notetogo" | "blinkshare" | "cubely" | "snipster";
 
   const setProjectModalOpen = useSetAtom(projectModalOpenAtom);
 

@@ -226,7 +226,7 @@ export default function Cubely() {
 
         <div className='absolute bottom-5 right-0 left-0 flex gap-3 items-center justify-center'>
           {[
-            { label: 'Download', href: 'https://github.com/Kilaparthi-Himanshu/cubely/releases/tag/v1.0.0' },
+            { label: 'Download', href: 'https://github.com/Kilaparthi-Himanshu/cubely/releases' },
             { label: 'GitHub', href: 'https://github.com/Kilaparthi-Himanshu/cubely' },
           ].map(({ label, href }) => (
             <a
